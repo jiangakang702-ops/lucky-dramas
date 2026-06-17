@@ -1,0 +1,6 @@
+<resources>
+    <color name="ld_black">#08090B</color>
+    <color name="ld_surface">#14161B</color>
+    <color name="ld_accent">#FF3A84</color>
+    <color name="ld_gold">#FFD356</color>
+</resources>

@@ -1,0 +1,28 @@
+.DS_Store
+
+# Web dependencies and build output
+node_modules/
+.next/
+out/
+tsconfig.tsbuildinfo
+
+# Android and Gradle build output
+.gradle/
+build/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# Runtime verification artifacts
+android/verification/
+
+# Local credentials and signing files
+*.jks
+*.keystore
+keystore.properties
+local.properties
+
+# IDE files
+.idea/
+*.iml

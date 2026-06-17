@@ -1,0 +1,73 @@
+plugins {
+    id 'com.android.application'
+}
+
+def readBuildString = { String key, String fallback ->
+    def raw = project.findProperty(key) ?: System.getenv(key) ?: fallback
+    return raw.toString().replace("\\", "\\\\").replace("\"", "\\\"")
+}
+
+def readBuildInt = { String key, int fallback ->
+    def raw = project.findProperty(key) ?: System.getenv(key) ?: fallback
+    try {
+        return raw.toString().toInteger()
+    } catch (ignored) {
+        return fallback
+    }
+}
+
+android {
+    namespace 'com.qdshort.luckydramas'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.qdshort.luckydramas'
+        minSdk 23
+        targetSdk 36
+        versionCode readBuildInt('APP_VERSION_CODE', 87)
+        versionName '0.1.0-learning'
+
+        buildConfigField 'String', 'DRAMAVERSE_APP_ID', "\"${readBuildString('DRAMAVERSE_APP_ID', '')}\""
+        buildConfigField 'String', 'DRAMAVERSE_SECURITY_KEY', "\"${readBuildString('DRAMAVERSE_SECURITY_KEY', '')}\""
+        buildConfigField 'String', 'DRAMAVERSE_VOD_APP_ID', "\"${readBuildString('DRAMAVERSE_VOD_APP_ID', '1025441')}\""
+        buildConfigField 'String', 'DRAMAVERSE_LICENSE_PATH', "\"${readBuildString('DRAMAVERSE_LICENSE_PATH', 'l-1137697041-ch-vod-a-1025441.lic')}\""
+        buildConfigField 'String', 'TOPON_APP_ID', "\"${readBuildString('TOPON_APP_ID', '')}\""
+        buildConfigField 'String', 'TOPON_APP_KEY', "\"${readBuildString('TOPON_APP_KEY', '')}\""
+        buildConfigField 'boolean', 'TOPON_TEST_MODE', "${readBuildString('TOPON_TEST_MODE', 'false')}"
+
+        manifestPlaceholders = [
+                admobAppId: readBuildString('ADMOB_APP_ID', 'ca-app-pub-3940256099942544~3347511713')
+        ]
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+configurations.configureEach {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'org.jetbrains.kotlin') {
+            details.useVersion '1.8.22'
+            details.because 'Keep transitive Kotlin artifacts aligned even though the app code is Java.'
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core:1.16.0'
+    implementation 'androidx.fragment:fragment:1.8.9'
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+
+    // Real SDK dependencies from the GitHub baseline are intentionally left
+    // commented for the first learning milestone. Enable them after the UI
+    // shell is stable and formal credentials are available.
+    // implementation 'com.bytedance.dramaverse:pssdk:1.9.0.2'
+    // implementation 'com.anythink.sdk:core-tpn:6.6.21'
+}

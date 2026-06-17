@@ -1,0 +1,11 @@
+.gradle/
+local.properties
+build/
+app/build/
+captures/
+*.iml
+
+# Keep real signing files and credentials out of the project.
+*.jks
+*.keystore
+keystore.properties
